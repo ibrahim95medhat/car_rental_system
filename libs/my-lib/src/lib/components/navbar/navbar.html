@@ -12,8 +12,9 @@
       <li>
         <a
           [routerLink]="item.path"
-          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
-          routerLinkActive="bg-primary/10 text-primary font-semibold"
+          [class.bg-primary/10]="item?.isActive()"
+          [class.text-primary]="item?.isActive()"
+          [class.font-semibold]="item?.isActive()"
           class="px-3 py-1.5 rounded-lg text-sm text-foreground hover:bg-surface-alt transition-colors"
         >
           @if (item.labelTemplate) {
@@ -169,8 +170,9 @@
       <li>
         <a
           [routerLink]="item.path"
-          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
-          routerLinkActive="bg-primary/10 text-primary font-semibold"
+          [class.bg-primary/10]="item?.isActive()"
+          [class.text-primary]="item?.isActive()"
+          [class.font-semibold]="item?.isActive()"
           (click)="toggleMobile()"
           class="block px-3 py-2 rounded-lg text-sm text-foreground hover:bg-surface-alt transition-colors"
         >

@@ -1,12 +1,12 @@
 import {
-  AfterViewInit,
   Component,
   inject,
   signal,
   TemplateRef,
   viewChild,
+  afterNextRender,
 } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet, isActive } from '@angular/router';
 import {
   LibNavbar,
   LibSidebar,
@@ -37,7 +37,7 @@ import { LanguageSwitcherComponent } from '../../../core/component/language-swit
   templateUrl: './application-layout.html',
   styleUrl: './application-layout.css',
 })
-export class ApplicationLayout implements AfterViewInit {
+export class ApplicationLayout {
   private readonly authState = inject(AuthStateService);
   private readonly authService = inject(AuthService);
   private readonly tokenService = inject(TokenService);
@@ -56,25 +56,28 @@ export class ApplicationLayout implements AfterViewInit {
   protected readonly sidebarItems = signal<SidebarItem[]>([]);
   protected readonly footerItems = signal<SidebarItem[]>([]);
 
-  ngAfterViewInit(): void {
+  afterNextRender = afterNextRender(() => {
     this.sidebarItems.set([
       {
         label: 'cars',
         path: '/cars',
         icon: CARS_ICON_PATH,
         labelTemplate: this.tplCars(),
+        isActive: isActive('/cars', this.router),
       },
       {
         label: 'orders',
         path: '/orders',
         icon: ORDERS_ICON_PATH,
         labelTemplate: this.tplOrders(),
+        isActive: isActive('/orders', this.router),
       },
       {
         label: 'installments',
         path: '/installments',
         icon: ORDERS_ICON_PATH,
         labelTemplate: this.tplInstallments(),
+        isActive: isActive('/installments', this.router),
       },
     ]);
     this.footerItems.set([
@@ -83,10 +86,11 @@ export class ApplicationLayout implements AfterViewInit {
         action: 'logout',
         icon: LOGOUT_ICON_PATH,
         labelTemplate: this.tplLogout(),
+        isActive: isActive('/logout', this.router),
       },
     ]);
-  }
-
+  });
+  
   protected readonly navbarUser = (): NavbarUser | null => {
     const u = this.authState.user();
     return u

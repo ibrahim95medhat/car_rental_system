@@ -62,18 +62,6 @@ export class LibSidebar implements OnInit {
     }
   }
 
-  protected isActive(item: SidebarItem): boolean {
-    if (!item.path) return false;
-    return (
-      this.router.url === item.path ||
-      this.router.url.startsWith(item.path + '/')
-    );
-  }
-
-  protected hasActiveChild(item: SidebarItem): boolean {
-    return item.children?.some((c) => this.isActive(c)) ?? false;
-  }
-
   protected isDark(): boolean {
     return this.document.documentElement.getAttribute('data-theme') === 'dark';
   }

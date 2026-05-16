@@ -1,12 +1,12 @@
 import {
-  AfterViewInit,
+  afterNextRender,
   Component,
   inject,
   signal,
   TemplateRef,
   viewChild,
 } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, isActive, Router } from '@angular/router';
 import {
   LibNavbar,
   LibSidebar,
@@ -21,7 +21,6 @@ import {
 import { TranslocoPipe } from '@jsverse/transloco';
 import { DashboardLayoutStore } from '../store/dashboard-layout.store';
 import { LanguageSwitcherComponent } from '../../../core/component/language-switcher/language-switcher';
-
 @Component({
   selector: 'app-dashboard-layout',
   imports: [
@@ -36,8 +35,9 @@ import { LanguageSwitcherComponent } from '../../../core/component/language-swit
   styleUrl: './dashboard-layout.css',
   providers: [DashboardLayoutStore],
 })
-export class DashboardLayout implements AfterViewInit {
+export class DashboardLayout {
   protected readonly store = inject(DashboardLayoutStore);
+  protected readonly router = inject(Router);
   readonly modalService = inject(ModalService);
 
   private readonly tplUsers = viewChild.required<TemplateRef<void>>('tplUsers');
@@ -50,25 +50,28 @@ export class DashboardLayout implements AfterViewInit {
   protected readonly sidebarItems = signal<SidebarItem[]>([]);
   protected readonly footerItems = signal<SidebarItem[]>([]);
 
-  ngAfterViewInit(): void {
+  afterNextRender = afterNextRender(() => {
     this.sidebarItems.set([
       {
         label: 'users',
         path: '/admin/users',
         icon: USERS_ICON_PATH,
         labelTemplate: this.tplUsers(),
+        isActive: isActive('/admin/users', this.router),
       },
       {
         label: 'cars',
         path: '/admin/cars',
         icon: CARS_ICON_PATH,
         labelTemplate: this.tplCars(),
+        isActive: isActive('/admin/cars', this.router),
       },
       {
         label: 'orders',
         path: '/admin/orders',
         icon: ORDERS_ICON_PATH,
         labelTemplate: this.tplOrders(),
+        isActive: isActive('/admin/orders', this.router),
       },
     ]);
     this.footerItems.set([
@@ -79,5 +82,5 @@ export class DashboardLayout implements AfterViewInit {
         labelTemplate: this.tplLogout(),
       },
     ]);
-  }
+  });
 }

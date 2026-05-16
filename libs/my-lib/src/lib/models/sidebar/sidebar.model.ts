@@ -1,4 +1,4 @@
-import { TemplateRef } from '@angular/core';
+import { Signal, TemplateRef } from '@angular/core';
 
 export interface SidebarItem {
   label: string;
@@ -9,4 +9,5 @@ export interface SidebarItem {
   children?: SidebarItem[];
   sectionTitle?: string;
   expanded?: boolean;
+  isActive?:  Signal<boolean>;
 }

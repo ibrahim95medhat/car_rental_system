@@ -1,12 +1,12 @@
-import { Component, input, output, signal, inject } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Component, input, output, signal, inject} from '@angular/core';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { NavItem, NavbarUser } from '../../models/navbar/navbar.model';
+import {RouterLink} from "@angular/router";
 
 @Component({
   selector: 'lib-navbar',
   standalone: true,
-  imports: [RouterModule, NgTemplateOutlet],
+  imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './navbar.html',
 })
 export class LibNavbar {

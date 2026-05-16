@@ -20,9 +20,9 @@
         <a
           class="flex items-center gap-2.5 px-2 py-2 rounded-lg text-sm text-foreground cursor-pointer transition-colors duration-150 hover:bg-surface-alt select-none"
           [class.justify-center]="isCollapsed()"
-          [class.bg-primary/10]="isActive(item) || hasActiveChild(item)"
-          [class.text-primary]="isActive(item) || hasActiveChild(item)"
-          [class.font-medium]="isActive(item) || hasActiveChild(item)"
+          [class.bg-primary/10]="item?.isActive()"
+          [class.text-primary]="item?.isActive()"
+          [class.font-medium]="item?.isActive()"
           [routerLink]="item.path ? [item.path] : null"
           (click)="toggleItem(item)">
 
