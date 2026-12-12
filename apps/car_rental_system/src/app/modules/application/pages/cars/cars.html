@@ -136,14 +136,12 @@
             class="flex-1"
             controlName="delivery_date"
             type="date"
-            [min]="today"
             [label]="'ORDER_FORM_DELIVERY' | transloco"
           />
           <lib-input
             class="flex-1"
             controlName="receiving_date"
             type="date"
-            [min]="ordersStore.deliverySignal() || today"
             [label]="'ORDER_FORM_RETURN' | transloco"
           />
         </div>

@@ -7,6 +7,15 @@ import {
   TemplateRef,
   viewChild,
 } from '@angular/core';
+import {
+  form,
+  FormField,
+  min,
+  required,
+  SchemaPathTree,
+  FormRoot,
+} from '@angular/forms/signals';
+
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { CarsStore } from './store/cars.store';
 import {
@@ -28,6 +37,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
     LibSearchInput,
     ReactiveFormsModule,
     TranslocoPipe,
+    FormField,
+    FormRoot,
   ],
   templateUrl: './cars.html',
   styleUrl: './cars.css',
@@ -80,6 +91,34 @@ export class AdminCars implements AfterViewInit {
     kilometers: [0, [Validators.required, Validators.min(0)]],
     price_per_day: [0, [Validators.required, Validators.min(1)]],
   });
+
+  validationSchema = (
+    sp: SchemaPathTree<{
+      name: string;
+      brand: string;
+      model: string;
+      kilometers: number;
+      price_per_day: number;
+    }>,
+  ) => {
+    required(sp.name, { message: 'Name is required' });
+    required(sp.brand, { message: 'Brand is required' });
+    required(sp.model, { message: 'Model is required' });
+    required(sp.kilometers, { message: 'Kilometers is required' });
+    min(sp.kilometers, 0, { message: 'Kilometers must be at least 0' });
+    required(sp.price_per_day, { message: 'Price per day is required' });
+    min(sp.price_per_day, 1, { message: 'Price per day must be at least 1' });
+  };
+
+  protected readonly carModel = signal({
+    name: '',
+    brand: '',
+    model: '',
+    kilometers: 0,
+    price_per_day: 0,
+  });
+
+  carForm = form(this.carModel, this.validationSchema);
 
   constructor() {
     // Single unified effect — confirmDelete takes priority over form modal

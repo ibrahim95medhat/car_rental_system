@@ -6,6 +6,7 @@ import {
   RegisterPayload,
   AuthUser,
   ApiResponse,
+  AuthResponse,
 } from '../../../core/models';
 
 @Injectable({ providedIn: 'root' })
@@ -15,7 +16,7 @@ export class AuthService {
   login(payload: LoginPayload, role: 'admin' | 'customer') {
     const url =
       role === 'admin' ? API_ENDPOINTS.adminLogin : API_ENDPOINTS.customerLogin;
-    return this.api.post<ApiResponse<AuthUser>>(url, payload);
+    return this.api.post<AuthResponse>(url, payload);
   }
 
   register(payload: RegisterPayload, role: 'admin' | 'customer') {

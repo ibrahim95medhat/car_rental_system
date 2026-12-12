@@ -69,24 +69,26 @@
   <!-- Car Form Template (passed to lib-modal) -->
   <ng-template #carFormTmpl>
     <form
+    [formRoot]="carForm"
       [formGroup]="form"
       (ngSubmit)="onSubmit()"
       class="flex flex-col gap-4"
     >
       <lib-input
-        controlName="name"
+      [formField]="carForm.name"
         [label]="'ADMIN_CARS_FORM_NAME' | transloco"
         [placeholder]="'ADMIN_CARS_FORM_NAME_PLACEHOLDER' | transloco"
       />
 
       <div class="flex gap-3">
         <lib-input
-          controlName="brand"
+                [formField]="carForm.brand"
+
           [label]="'ADMIN_CARS_FORM_BRAND' | transloco"
           [placeholder]="'ADMIN_CARS_FORM_BRAND_PLACEHOLDER' | transloco"
         />
         <lib-input
-          controlName="model"
+          [formField]="carForm.model"
           [label]="'ADMIN_CARS_FORM_MODEL' | transloco"
           [placeholder]="'ADMIN_CARS_FORM_MODEL_PLACEHOLDER' | transloco"
         />
@@ -94,13 +96,13 @@
 
       <div class="flex gap-3">
         <lib-input
-          controlName="kilometers"
+          [formField]="carForm.kilometers"
           [label]="'ADMIN_CARS_FORM_KM' | transloco"
           type="number"
           placeholder="0"
         />
         <lib-input
-          controlName="price_per_day"
+          [formField]="carForm.price_per_day"
           [label]="'ADMIN_CARS_FORM_PRICE' | transloco"
           type="number"
           placeholder="0.00"
